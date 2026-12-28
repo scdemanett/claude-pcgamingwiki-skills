@@ -13,7 +13,7 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Fetch sample articles
         run: |
@@ -47,7 +47,7 @@ jobs:
           git diff --stat
 
       - name: Open pull request if anything changed
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: sync/pcgw-sample-articles
           commit-message: 'Sync stub templates from PCGamingWiki sample articles'
@@ -61,3 +61,17 @@ jobs:
           assignees: ${{ github.repository_owner }}
           reviewers: ${{ github.repository_owner }}
           delete-branch: true
+
+  # GitHub disables scheduled workflows in public repos after 60 days without
+  # repository activity, and scheduled runs don't count as activity. Enabling the
+  # workflow while it is still enabled restarts that countdown without a dummy
+  # commit. Separate job so it still runs when the sync itself fails.
+  keepalive:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Restart the 60-day inactivity countdown
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/sync-templates.yml/enable"
