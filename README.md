@@ -83,6 +83,10 @@ The skills live unpacked in [`skills/`](skills/). [`release.yml`](.github/workfl
 - Paste existing PCGW wikitext and ask to fix the Game data section.
 - Paste a parser error from the wiki's preview and ask what's wrong.
 
+## Support the project
+
+These skills are free and open source. If they're useful to you, you can support their development through [GitHub Sponsors](https://github.com/sponsors/scdemanett) or [Ko-fi](https://ko-fi.com/multimediality). Donations go to this project's developer, not to PCGamingWiki, Ludusavi or Anthropic.
+
 ## License
 
 [MIT](LICENSE) © 2026 Steven Demanett ([scdemanett](https://github.com/scdemanett))
